@@ -32,8 +32,9 @@
   update();
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      rs.forEach(function (x) { x.unregister(); });
+    }).catch(function () {});
+    if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
   }
 })();
