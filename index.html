@@ -6,6 +6,10 @@
   <meta name="description"
     content="Play Osu! – A browser-based rhythm game inspired by Osu!std. Experience fast-paced gameplay with an extensive beatmap library. No downloads, play free online now!">
   <link rel="icon" href="favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#000000">
   <!-- The intro's UI font downloads alongside the scripts (src/ui/fonts.ts loads it; the
@@ -13,12 +17,17 @@
   <link rel="preload" href="assets/fonts/Exo2.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The whole game, including every menu, renders into one PixiJS canvas.
        This sheet only makes the host element fill the viewport. -->
-  <style>html,body{background:#000;height:100%;margin:0;overflow:hidden}body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#app{position:fixed;inset:0}#app canvas{outline:none;width:100%;height:100%;display:block}</style>
+  <style>html,body{background:#000;height:100%;margin:0;overflow:hidden}body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#app{position:fixed;inset:0}#app canvas{outline:none;width:100%;height:100%;display:block}#rotate-overlay{display:none;position:fixed;inset:0;z-index:99999;background:#1e2745;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:28px;font:600 22px/1.3 "Exo 2",system-ui,sans-serif;text-align:center;padding:24px;cursor:pointer;touch-action:manipulation}#rotate-overlay svg{width:120px;height:120px;fill:#fff}</style>
   <script type="module" crossorigin src="./assets/index-goRDpMIO.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/pixi-BD1GEqyo.js">
   <link rel="preload" href="assets/fa-solid.3c9cb8ebe8.woff2" as="font" type="font/woff2" crossorigin="">
 </head>
 <body>
+  <div id="rotate-overlay" role="button" aria-label="Rotate the screen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z"/></svg>
+    <div>Please click or rotate the screen</div>
+  </div>
+  <script src="rotate.js"></script>
   <div id="app"></div>
 </body>
 </html>
