@@ -4,6 +4,7 @@
   var API = '/.netlify/functions/';
   var sessionPromise = null;
   var scoreCache = {};
+  var boardCache = {};
 
   function timeout(ms) {
     var c = new AbortController();
@@ -36,6 +37,19 @@
         .then(function (j) {
           var v = (j && j.scores) || [];
           scoreCache[beatmapId] = { t: Date.now(), v: v };
+          return v;
+        })
+        .catch(function () { return []; });
+    },
+    /** The top global osu! scores on a beatmap id (cached for five minutes). */
+    leaderboard: function (beatmapId) {
+      var hit = boardCache[beatmapId];
+      if (hit && Date.now() - hit.t < 300000) return Promise.resolve(hit.v);
+      return fetch(API + 'osu-leaderboard?beatmap=' + encodeURIComponent(beatmapId), { signal: timeout(8000) })
+        .then(function (r) { return r.ok ? r.json() : { scores: [] }; })
+        .then(function (j) {
+          var v = (j && j.scores) || [];
+          if (v.length) boardCache[beatmapId] = { t: Date.now(), v: v };
           return v;
         })
         .catch(function () { return []; });
